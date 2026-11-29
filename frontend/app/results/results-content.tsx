@@ -111,7 +111,7 @@ export function ResultsContent() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `truthforge-${executionId ?? "report"}.md`;
+    a.download = `fact-checking-app-${executionId ?? "report"}.md`;
     a.click();
     URL.revokeObjectURL(url);
   }

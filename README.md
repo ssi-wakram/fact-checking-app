@@ -1,4 +1,4 @@
-# TRUTHFORGE
+# Fact Checking App
 
 Autonomous multi-agent AI fact-checking platform
 
@@ -41,7 +41,7 @@ For production extraction, set `LITELLM_API_KEY`, `LITELLM_BASE_URL`, and `LITEL
 
 **Researchers:** `POST /api/v1/research` with JSON `{"claims": [<ExtractedClaim>, ...]}`.  
 Runs **Researcher A** and **Researcher B** per claim (concurrent, bounded by `RESEARCH_CONCURRENCY`).  
-Requires `TAVILY_API_KEY` or `DEMO_MODE=true` for mock Tavily hits.
+Uses **built-in local search** by default (no Tavily account). Set `TAVILY_API_KEY` only if you want live web search.
 
 **Skeptic:** `POST /api/v1/skeptic` with `{"claims": [...], "research": [<ClaimResearchResult>, ...]}`.  
 Requires Researcher A **and** B results per claim. Returns objections, counter-evidence, quality concerns, and `challenge_status`.
@@ -81,10 +81,9 @@ All API keys live in **backend/.env** only. Do not put `LITELLM_*` or `TAVILY_*`
 
 | Variable | Where | Purpose |
 |----------|--------|---------|
-| `LITELLM_API_KEY` | backend | SSI LiteLLM gateway |
+| `LITELLM_API_KEY` | backend | LiteLLM gateway |
 | `LITELLM_BASE_URL` | backend | OpenAI-compatible base URL |
 | `LITELLM_MODEL` | backend | Claude model route |
-| `TAVILY_API_KEY` | backend | Web search |
 | `NEXT_PUBLIC_API_URL` | frontend | Backend base URL (default `http://localhost:8000`) |
 
 ## License

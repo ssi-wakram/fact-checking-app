@@ -12,7 +12,7 @@ from app.models.verifier import (
 )
 from app.tools.llm import LLMService
 
-VERIFIER_SYSTEM = """You are the TRUTHFORGE Verifier Agent.
+VERIFIER_SYSTEM = """You are the Fact Checking App Verifier Agent.
 
 Evaluate a claim using Researcher A/B evidence and Skeptic challenges.
 

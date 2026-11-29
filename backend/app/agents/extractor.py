@@ -12,7 +12,7 @@ from app.models.extractor import (
 )
 from app.tools.llm import LLMService
 
-EXTRACTOR_SYSTEM = """You are the TRUTHFORGE Extractor Agent.
+EXTRACTOR_SYSTEM = """You are the Fact Checking App Extractor Agent.
 
 Your job is to read an article and list independently verifiable factual claims.
 

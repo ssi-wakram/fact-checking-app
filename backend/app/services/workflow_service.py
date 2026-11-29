@@ -19,7 +19,6 @@ from app.services.run_store import RunStore, get_run_store
 from app.tools.llm import LLMService, get_llm_service
 from app.tools.llm_errors import LLMConfigurationError
 from app.tools.tavily import TavilySearchClient, get_tavily_client
-from app.tools.tavily_errors import TavilyConfigurationError
 
 
 class WorkflowService:
@@ -41,10 +40,6 @@ class WorkflowService:
         if self._settings.demo_mode:
             return False
         raise LLMConfigurationError()
-
-    def _ensure_tavily(self) -> None:
-        if not self._settings.tavily_ready:
-            raise TavilyConfigurationError()
 
     async def start_run(self, request: FactCheckRunRequest) -> FactCheckRunResponse:
         run_id = str(uuid4())
@@ -166,9 +161,8 @@ class WorkflowService:
         }
 
         try:
-            self._ensure_tavily()
             initial["use_llm"] = self._use_llm()
-        except (LLMConfigurationError, TavilyConfigurationError) as exc:
+        except LLMConfigurationError as exc:
             if not self._settings.demo_mode:
                 await self._store.update(run_id, status="failed", errors=[str(exc)])
                 return
@@ -221,7 +215,6 @@ class WorkflowService:
     async def run_sync(self, request: FactCheckRunRequest) -> FactCheckRunResponse:
         """Blocking run for tests without background task timing issues."""
 
-        self._ensure_tavily()
         use_llm = self._use_llm() if self._settings.litellm_ready or not self._settings.demo_mode else False
         if not self._settings.litellm_ready and self._settings.demo_mode:
             use_llm = False

@@ -11,7 +11,7 @@ router = APIRouter(prefix="/api/v1", tags=["runs"])
     "/runs",
     response_model=FactCheckRunResponse,
     status_code=status.HTTP_202_ACCEPTED,
-    summary="Start a full TRUTHFORGE fact-check workflow",
+    summary="Start a full Fact Checking App fact-check workflow",
 )
 async def start_fact_check_run(
     payload: FactCheckRunRequest,

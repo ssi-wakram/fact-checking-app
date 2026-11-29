@@ -1,4 +1,4 @@
-# TRUTHFORGE architecture
+# Fact Checking App architecture
 
 See the project README for repo layout. Planned modules:
 

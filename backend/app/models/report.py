@@ -58,7 +58,7 @@ class FactCheckReport(BaseModel):
     final_assessment: str
     markdown: str
     methodology_note: str = (
-        "TRUTHFORGE multi-agent pipeline: Extractor → Researchers A/B → Skeptic → Verifier → Report."
+        "Fact Checking App multi-agent pipeline: Extractor → Researchers A/B → Skeptic → Verifier → Report."
     )
 
 

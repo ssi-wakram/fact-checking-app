@@ -26,7 +26,7 @@ class ReportNarrativeDraft(BaseModel):
     final_assessment: str = Field(..., max_length=4000)
 
 
-REPORT_NARRATIVE_SYSTEM = """You write neutral TRUTHFORGE fact-check narratives.
+REPORT_NARRATIVE_SYSTEM = """You write neutral Fact Checking App fact-check narratives.
 
 Given article context and structured verification outcomes, produce concise professional prose.
 Do not sensationalize. Do not invent facts, sources, or URLs. Refer only to provided claim summaries.
@@ -224,7 +224,7 @@ def validate_report_citations(report: FactCheckReport, allowed: Set[str]) -> Lis
 
 def render_markdown(report: FactCheckReport) -> str:
     lines: List[str] = [
-        "# TRUTHFORGE Fact-Check Report",
+        "# Fact Checking App Fact-Check Report",
         "",
         f"**Report ID:** {report.report_id}",
         f"**Generated:** {report.generated_at.isoformat()}",

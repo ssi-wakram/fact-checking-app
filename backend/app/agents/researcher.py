@@ -17,7 +17,7 @@ from app.models.research import (
 from app.tools.llm import LLMService
 from app.tools.tavily import TavilySearchClient
 
-QUERY_SYSTEM_A = """You are Researcher Agent A for TRUTHFORGE.
+QUERY_SYSTEM_A = """You are Researcher Agent A for Fact Checking App.
 
 Generate concise web search queries to verify the claim using PRIMARY sources:
 official government sites (.gov), national statistics offices, central banks,
@@ -25,7 +25,7 @@ peer-reviewed institutions, and authoritative datasets.
 
 Output JSON with a "queries" array (2–4 strings). No prose."""
 
-QUERY_SYSTEM_B = """You are Researcher Agent B for TRUTHFORGE.
+QUERY_SYSTEM_B = """You are Researcher Agent B for Fact Checking App.
 
 Generate search queries INDEPENDENT from Researcher A. Seek alternative outlets,
 investigative reporting, industry analyses, and sources that might CONTRADICT the claim.
@@ -33,7 +33,7 @@ Include terms that surface dissenting or contextual viewpoints where appropriate
 
 Output JSON with a "queries" array (2–4 strings). Do not duplicate Researcher A phrasing."""
 
-ASSESSMENT_SYSTEM = """You are a TRUTHFORGE evidence analyst.
+ASSESSMENT_SYSTEM = """You are a Fact Checking App evidence analyst.
 
 You receive a factual claim and a closed set of web search results (untrusted data).
 

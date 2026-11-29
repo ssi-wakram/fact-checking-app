@@ -10,7 +10,7 @@ const VERDICT_LABEL: Record<Verdict, string> = {
 
 export function buildMarkdownReport(result: FactCheckResult): string {
   const lines: string[] = [
-    `# TRUTHFORGE Fact-Check Report`,
+    `# Fact Checking App Fact-Check Report`,
     ``,
     `**Article:** ${result.articleTitle}`,
     `**Overall credibility:** ${result.overallCredibility}%`,
@@ -58,7 +58,7 @@ export function downloadReport(result: FactCheckResult): void {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `truthforge-report-${Date.now()}.md`;
+  a.download = `fact-checking-app-report-${Date.now()}.md`;
   a.click();
   URL.revokeObjectURL(url);
 }

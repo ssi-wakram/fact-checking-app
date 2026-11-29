@@ -1,6 +1,6 @@
-const ARTICLE_KEY = "truthforge_article";
-const TITLE_KEY = "truthforge_article_title";
-const EXECUTION_KEY = "truthforge_execution_id";
+const ARTICLE_KEY = "fact_checking_app_article";
+const TITLE_KEY = "fact_checking_app_article_title";
+const EXECUTION_KEY = "fact_checking_app_execution_id";
 
 export function saveArticleForRun(title: string, body: string): void {
   if (typeof window === "undefined") return;

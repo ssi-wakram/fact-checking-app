@@ -9,11 +9,11 @@ export function BrandLogo({ className }: { className?: string }) {
         <ShieldCheck className="h-5 w-5 text-sky-300" strokeWidth={1.75} />
       </span>
       <span className="flex flex-col leading-none">
-        <span className="text-sm font-semibold tracking-[0.2em] text-slate-100">
-          TRUTHFORGE
+        <span className="text-sm font-semibold tracking-wide text-slate-100">
+          Fact Checking App
         </span>
         <span className="text-[10px] tracking-widest text-slate-500">
-          VERIFIED INTELLIGENCE
+          MULTI-AGENT VERIFICATION
         </span>
       </span>
     </Link>

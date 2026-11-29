@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "TRUTHFORGE | Verified Intelligence",
+  title: "Fact Checking App",
   description:
     "Autonomous multi-agent AI fact-checking platform — don't just read it. Verify it.",
 };

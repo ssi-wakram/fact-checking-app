@@ -13,7 +13,7 @@ from app.models.research import (
     SourceQuality,
     TavilySearchHit,
 )
-from app.tools.tavily import TavilySearchClient, _demo_hits
+from app.tools.tavily import TavilySearchClient, _local_search_hits
 def _sample_claim() -> ExtractedClaim:
     return ExtractedClaim(
         claim_id="C1",
@@ -89,5 +89,5 @@ async def test_tavily_demo_search():
 
 
 def test_demo_hits_include_contradiction_for_alt_query():
-    hits = _demo_hits("alternative contradicting coal", max_results=3)
+    hits = _local_search_hits("alternative contradicting coal", max_results=3)
     assert any("dispute" in h.content.lower() or "contradict" in h.content.lower() for h in hits)

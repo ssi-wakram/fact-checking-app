@@ -39,7 +39,7 @@ app.include_router(analyze_router, prefix="/api")
 async def health_check() -> dict[str, object]:
     return {
         "status": "ok",
-        "service": "truthforge-api",
+        "service": "fact-checking-app-api",
         "demo_mode": settings.demo_mode,
         "dependencies": {
             "litellm_configured": bool(
@@ -47,6 +47,6 @@ async def health_check() -> dict[str, object]:
                 and settings.litellm_base_url
                 and settings.litellm_model
             ),
-            "tavily_configured": bool(settings.tavily_api_key),
+            "search_provider": "tavily" if settings.uses_tavily_api else "local",
         },
     }

@@ -8,7 +8,6 @@ from app.config import Settings, get_settings
 from app.models.research import TavilySearchHit
 from app.tools.tavily_errors import (
     TavilyBudgetExhaustedError,
-    TavilyConfigurationError,
     TavilyError,
     TavilyRateLimitError,
 )
@@ -33,9 +32,8 @@ class TavilySearchClient:
                 raise TavilyBudgetExhaustedError()
             self._calls_made += 1
 
-    def _ensure_configured(self) -> None:
-        if not self._settings.tavily_api_key and not self._settings.demo_mode:
-            raise TavilyConfigurationError()
+    def uses_remote_api(self) -> bool:
+        return bool(self._settings.tavily_api_key)
 
     async def search(
         self,
@@ -43,11 +41,11 @@ class TavilySearchClient:
         *,
         max_results: Optional[int] = None,
     ) -> List[TavilySearchHit]:
-        self._ensure_configured()
         self._consume_budget()
+        limit = max_results or self._settings.tavily_max_results
 
-        if self._settings.demo_mode and not self._settings.tavily_api_key:
-            return _demo_hits(query, max_results or self._settings.tavily_max_results)
+        if not self.uses_remote_api():
+            return _local_search_hits(query, limit)
 
         client = self._client or httpx.AsyncClient(timeout=self._settings.tavily_timeout_sec)
         owns_client = self._client is None
@@ -91,7 +89,7 @@ class TavilySearchClient:
         return self._calls_made
 
 
-def _demo_hits(query: str, max_results: int) -> List[TavilySearchHit]:
+def _local_search_hits(query: str, max_results: int) -> List[TavilySearchHit]:
     q = query.lower()
     hits: List[TavilySearchHit] = []
     if "coal" in q or "electricity" in q:

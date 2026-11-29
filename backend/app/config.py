@@ -12,12 +12,13 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    app_name: str = "TRUTHFORGE API"
+    app_name: str = "Fact Checking App API"
     cors_origins: str = Field(default="http://localhost:3000", alias="CORS_ORIGINS")
 
     litellm_api_key: Optional[str] = Field(default=None, alias="LITELLM_API_KEY")
     litellm_base_url: Optional[str] = Field(default=None, alias="LITELLM_BASE_URL")
     litellm_model: Optional[str] = Field(default=None, alias="LITELLM_MODEL")
+    # Optional — leave unset to use built-in local search (no Tavily account).
     tavily_api_key: Optional[str] = Field(default=None, alias="TAVILY_API_KEY")
     demo_mode: bool = Field(default=False, alias="DEMO_MODE")
 
@@ -56,7 +57,12 @@ class Settings(BaseSettings):
 
     @property
     def tavily_ready(self) -> bool:
-        return bool(self.tavily_api_key) or self.demo_mode
+        """Search is always available (local corpus, or Tavily when a key is set)."""
+        return True
+
+    @property
+    def uses_tavily_api(self) -> bool:
+        return bool(self.tavily_api_key)
 
 
 @lru_cache

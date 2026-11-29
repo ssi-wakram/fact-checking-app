@@ -26,7 +26,7 @@ export default function LandingPage() {
             </span>
           </h1>
           <p className="mt-5 max-w-xl text-base text-slate-400 sm:text-lg">
-            TRUTHFORGE deploys specialized AI agents to extract claims, research
+            Fact Checking App deploys specialized AI agents to extract claims, research
             evidence, stress-test with skepticism, and deliver court-ready
             verdicts.
           </p>

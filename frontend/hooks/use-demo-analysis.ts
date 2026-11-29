@@ -74,7 +74,7 @@ export function useDemoAnalysis() {
     finalResult,
     goToResults: useCallback(() => {
       if (typeof window !== "undefined") {
-        sessionStorage.setItem("truthforge_result_ready", "1");
+        sessionStorage.setItem("fact_checking_app_result_ready", "1");
       }
     }, []),
   };

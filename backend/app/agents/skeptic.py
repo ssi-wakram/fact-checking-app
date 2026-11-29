@@ -30,7 +30,7 @@ from app.models.skeptic import (
 from app.tools.llm import LLMService
 from app.tools.tavily import TavilySearchClient
 
-SKEPTIC_QUERY_SYSTEM = """You are the TRUTHFORGE Skeptic Agent.
+SKEPTIC_QUERY_SYSTEM = """You are the Fact Checking App Skeptic Agent.
 
 Generate 2–4 web search queries to stress-test a claim and the researcher evidence bundle.
 Focus on: contradictory data, definitional disputes, missing denominators, outdated official figures,
@@ -38,7 +38,7 @@ and primary-source corrections. Do NOT mirror researcher queries verbatim.
 
 Output JSON: {"queries": ["..."]}"""
 
-SKEPTIC_ANALYSIS_SYSTEM = """You are the TRUTHFORGE Skeptic Agent — independent and evidence-driven.
+SKEPTIC_ANALYSIS_SYSTEM = """You are the Fact Checking App Skeptic Agent — independent and evidence-driven.
 
 You receive:
 - A factual claim

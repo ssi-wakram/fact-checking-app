@@ -30,7 +30,7 @@ export function ArticleIntakeForm() {
       setError(
         err instanceof Error
           ? err.message
-          : "Could not reach the TRUTHFORGE API. Is the backend running?",
+          : "Could not reach the Fact Checking App API. Is the backend running?",
       );
       setLoading(false);
     }
