@@ -9,7 +9,7 @@ fact-checking-app/
 ├── frontend/          # Next.js (TypeScript, Tailwind)
 ├── backend/           # FastAPI + LangGraph (Python)
 ├── docs/
-├── .env.example
+├── .env
 ├── .gitignore
 └── README.md
 ```
@@ -77,7 +77,7 @@ Open [http://localhost:3000](http://localhost:3000) — submit an article to hit
 
 ## Environment variables
 
-All API keys live in **backend/.env** only. Do not put `LITELLM_*` or `TAVILY_*` in the frontend.
+All API keys live in **backend/.env** only. Do not put `LITELLM_*`.
 
 | Variable | Where | Purpose |
 |----------|--------|---------|
