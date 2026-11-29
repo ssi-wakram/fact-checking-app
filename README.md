@@ -1,6 +1,6 @@
 # TRUTHFORGE
 
-Autonomous multi-agent AI fact-checking platform (hackathon project).
+Autonomous multi-agent AI fact-checking platform
 
 ## Repository layout
 
