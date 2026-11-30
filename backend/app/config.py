@@ -1,13 +1,24 @@
 from functools import lru_cache
+from pathlib import Path
 from typing import List, Optional
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+_BACKEND_DIR = Path(__file__).resolve().parent.parent
+_REPO_ROOT = _BACKEND_DIR.parent
+# Prefer backend/.env; fall back to repo-root .env if only that exists.
+if (_BACKEND_DIR / ".env").is_file():
+    _ENV_FILE = _BACKEND_DIR / ".env"
+elif (_REPO_ROOT / ".env").is_file():
+    _ENV_FILE = _REPO_ROOT / ".env"
+else:
+    _ENV_FILE = _BACKEND_DIR / ".env"
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=str(_ENV_FILE),
         env_file_encoding="utf-8",
         extra="ignore",
     )

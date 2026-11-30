@@ -6,10 +6,9 @@ Autonomous multi-agent AI fact-checking platform
 
 ```
 fact-checking-app/
-├── frontend/          # Next.js (TypeScript, Tailwind)
-├── backend/           # FastAPI + LangGraph (Python)
+├── frontend/          # Next.js (TypeScript, Tailwind); frontend/.env.local
+├── backend/           # FastAPI + LangGraph (Python); backend/.env (secrets)
 ├── docs/
-├── .env
 ├── .gitignore
 └── README.md
 ```
